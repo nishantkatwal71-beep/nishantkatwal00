@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:3000
+@taskId = REPLACE_WITH_A_REAL_TASK_ID
+
+### 1. CREATE — POST /api/tasks (expect 201 Created)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread",
+  "dueDate": "2026-08-25T00:00:00.000Z"
+}
+
+### 2. CREATE — invalid payload (expect 400 Bad Request)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "no title provided"
+}
+
+### 3. READ ALL — GET /api/tasks (expect 200 OK)
+GET {{baseUrl}}/api/tasks
+
+### 4. READ ALL FILTERED — GET /api/tasks?completed=true (expect 200 OK)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 5. READ ONE — GET /api/tasks/:id (expect 200 OK)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 6. READ ONE — nonexistent id (expect 404 Not Found)
+GET {{baseUrl}}/api/tasks/00000000-0000-0000-0000-000000000000
+
+### 7. UPDATE — PATCH /api/tasks/:id (expect 200 OK)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 8. UPDATE — PUT /api/tasks/:id (expect 200 OK)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Buy groceries (updated)",
+  "description": "Milk, eggs, bread, butter",
+  "isCompleted": false,
+  "dueDate": "2026-08-26T00:00:00.000Z"
+}
+
+### 9. DELETE — DELETE /api/tasks/:id (expect 200 OK)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
